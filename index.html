@@ -33,7 +33,7 @@
   .options{
     margin-top: 56px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 20px;
   }
 
@@ -105,6 +105,9 @@
     letter-spacing: 0.05em;
   }
 
+  @media (max-width: 980px){
+    .options{ grid-template-columns: repeat(2, 1fr); }
+  }
   @media (max-width: 760px){
     .options{ grid-template-columns: 1fr; }
     .hero h1{ font-size: 36px; }
@@ -150,9 +153,18 @@
         <div class="go">ABRIR &rarr;</div>
       </a>
 
+      <a class="option" href="infantaria.html">
+        <div>
+          <div class="code">DOMÍNIO&nbsp;—&nbsp;INFANTARIA</div>
+          <h2>Infantaria</h2>
+          <p>Conscritos, regulares, mercenários e operadores. Monte esquadras por classe e equipamento.</p>
+        </div>
+        <div class="go">ABRIR &rarr;</div>
+      </a>
+
       </nav>
 
-    <footer>v0.2 — em desenvolvimento</footer>
+    <footer>v0.3 — em desenvolvimento</footer>
   </div>
 </body>
 </html>
