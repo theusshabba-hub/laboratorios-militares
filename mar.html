@@ -932,7 +932,10 @@ function recalc(){
   const fatorTec = 0.3 + 0.7 * (nivelTecnologico / 100);
   const optro = complexidadeAtual(Object.keys(SENSORES)) / Math.max(complexidadeMaxima(Object.keys(SENSORES)), 1) * 25;
   const mobilidade = Math.min(35, (razao / modelo.refRazao) * 35);
-  let desempenho = mobilidade + optro + nivelTecnologico * 0.2 + (ger.desempenho + (exp ? 25 : 0)) * fatorTec - complexidade * 0.1;
+  // a confiabilidade também sustenta o desempenho: investir nela (barra) faz o navio render mais
+  const bonusConf = confiabilidadeManual * 0.30;
+  const penalComplex = Math.min(12, complexidade * 0.05);
+  let desempenho = mobilidade * 1.15 + optro + nivelTecnologico * 0.2 + bonusConf + (ger.desempenho + (exp ? 25 : 0)) * fatorTec - penalComplex;
   desempenho = Math.max(0, Math.min(100, Math.round(desempenho)));
 
   if (refsConfiab.slider){
