@@ -158,20 +158,21 @@ const CLASSES = [
   {id:'ASS', nome:'Assalto',     desc:'Linha de frente. Fuzis e granadas.', q:'CRMO', armas:['fuzil','rifle_batalha','smg','lanca_granada']},
   {id:'MED', nome:'Médico',      desc:'Salva vidas. Leva kit médico.',       q:'CRMO', armas:['smg','fuzil','pistola'], obrig:['kit_medico','bandagem']},
   {id:'SUP', nome:'Suporte',     desc:'Fogo de supressão e apoio.',          q:'CRMO', armas:['mg_leve','saw','lanca_granada','lanca_chamas']},
-  {id:'ATI', nome:'Atirador',    desc:'Tiro de precisão a longa distância.', q:'CRMO', armas:['rifle_longo','rifle_batalha'], obrig:['mira']},
+  {id:'ATI', nome:'Atirador',    desc:'Tiro de precisão a longa distância.', q:'CRMO', armas:['rifle_longo','rifle_am','rifle_batalha'], obrig:['mira']},
   {id:'ENG', nome:'Engenheiro',  desc:'Minas, explosivos e demolição.',      q:'CRMO', armas:['smg','fuzil','lanca_chamas'], obrig:['demolicao']},
-  {id:'AT',  nome:'Antitanque',  desc:'Destrói blindados.',                  q:'CRMO', armas:['lanca_foguete','recoiless','fuzil']},
+  {id:'AT',  nome:'Antitanque',  desc:'Destrói blindados.',                  q:'CRMO', armas:['lanca_foguete','recoiless','rifle_am','fuzil']},
   {id:'AA',  nome:'Antiaéreo',   desc:'Derruba aviões e helicópteros.',      q:'CRMO', armas:['fuzil','smg']},
   {id:'MER', nome:'Mergulhador', desc:'Operações subaquáticas e anfíbias.',  q:'RMO',  armas:['smg','fuzil','pistola'], obrig:['mergulho','scuba']}
 ];
 /* q = qualidades permitidas; tecMin = nível tecnológico mínimo; classes = só aparece para essas classes */
 const ARMAS = {
-  revolver:{nome:'Revólver',custo:400,q:'CRMO'}, pistola:{nome:'Pistola',custo:600,q:'RMO'},
+  revolver:{nome:'Revólver',custo:400,q:'CRMO'}, pistola:{nome:'Pistola',custo:600,q:'CRMO'},
   smg:{nome:'Submetralhadora',custo:750,q:'CRMO'}, fuzil:{nome:'Fuzil de assalto',custo:1500,q:'CRMO'},
   rifle_batalha:{nome:'Rifle de batalha',custo:1200,q:'CRMO'}, rifle_longo:{nome:'Rifle de longo alcance',custo:2800,q:'CRMO'},
   lanca_granada:{nome:'Lança-granada',custo:1800,q:'CRMO'}, lanca_foguete:{nome:'Lança-foguete',custo:6000,q:'CRMO'},
   recoiless:{nome:'Rifle recoiless',custo:8000,q:'CRMO'}, lanca_chamas:{nome:'Lança-chamas',custo:4000,q:'CRMO'},
-  mg_leve:{nome:'Metralhadora leve',custo:3200,q:'CRMO'}, saw:{nome:'SAW',custo:4200,q:'RMO',tecMin:35}
+  mg_leve:{nome:'Metralhadora leve',custo:3200,q:'CRMO'}, saw:{nome:'SAW',custo:4200,q:'RMO',tecMin:35},
+  rifle_am:{nome:'Rifle antimaterial (.50)',custo:9000,q:'MO',tecMin:30}
 };
 const SUPORTE = [
   {id:'baioneta',nome:'Baioneta',custo:15,q:'CRMO'}, {id:'faca',nome:'Faca',custo:10,q:'CRMO'},
