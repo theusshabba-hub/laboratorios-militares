@@ -143,7 +143,7 @@
 
         <section class="group" id="grupo-tecnologia">
           <h2>NÍVEL TECNOLÓGICO</h2>
-          <div class="sub">O ano de referência aparece ao lado: nível 40 ≈ 1992 (ponto de partida), 70 ≈ 2009, 100 ≈ 2026. Itens modernos só destravam em níveis mais altos. Encarece o veículo inteiro e limita a confiabilidade de fábrica: com tecnologia 70 nenhum projeto sai de fábrica acima de 70%, e quanto mais complexo, pior. Subir além disso custa caro na barra de confiabilidade.</div>
+          <div class="sub">De 10 a 100 — o nível 40 é o ponto de partida. Itens modernos só destravam em níveis mais altos. Encarece o veículo inteiro e limita a confiabilidade de fábrica: com tecnologia 70 nenhum projeto sai de fábrica acima de 70%, e quanto mais complexo, pior. Subir além disso custa caro na barra de confiabilidade.</div>
         </section>
 
         <section class="group" id="grupo-geracao">
@@ -559,7 +559,7 @@ function modeloId(){ return state.modelo ? state.modelo.id : "MBT"; }
 function bloqueio(o){
   if (!o) return "";
   if (o.tipos && o.tipos.indexOf(modeloId()) < 0) return "não se aplica a este tipo";
-  if (o.tecMin && nivelTecnologico < o.tecMin) return "requer tec. " + o.tecMin + " ≈ " + anoDoTec(o.tecMin);
+  if (o.tecMin && nivelTecnologico < o.tecMin) return "requer nível tec. " + o.tecMin;
   return "";
 }
 
@@ -681,7 +681,7 @@ function aplicarRestricoes(){
           f.options.forEach((nome, i) => {
             const opt = R.input.options[i];
             const tec = f.tecMinOpcao && f.tecMinOpcao[nome];
-            const m = tec && nivelTecnologico < tec ? "requer tec. " + tec + " ≈ " + anoDoTec(tec) : "";
+            const m = tec && nivelTecnologico < tec ? "requer nível tec. " + tec : "";
             opt.disabled = !!m;
             opt.textContent = nome + (m ? "  🔒 " + m : "");
             if (!m) livres++;
@@ -727,7 +727,7 @@ function renderNivelTecnologico(){
   input.type = "range"; input.min = 10; input.max = 100; input.value = nivelTecnologico;
   const readout = document.createElement("span");
   readout.className = "readout";
-  const txt = () => nivelTecnologico + " ≈ " + anoDoTec(nivelTecnologico);
+  const txt = () => String(nivelTecnologico);
   readout.textContent = txt();
   input.oninput = () => {
     nivelTecnologico = Number(input.value); readout.textContent = txt();
@@ -1045,7 +1045,6 @@ function finalizarAeronave(){
       <div class="ficha-row"><b>Tipo</b><span>${escapeHTML(m.nome)}</span></div>
       <div class="ficha-row"><b>Quantidade</b><span>${qtd.toLocaleString("pt-BR")}</span></div>
       <div class="ficha-row"><b>Doutrina</b><span>${escapeHTML(state.doutrina_valor || "—")}</span></div>
-      <div class="ficha-row"><b>Ano de referência</b><span>≈ ${anoDoTec(nivelTecnologico)}</span></div>
     </div></div>
     <div class="ficha-stats">
       <div class="ficha-stat"><strong>${vel.road} km/h</strong><small>${rebocado ? "VELOC. DE REBOQUE" : "VELOC. EM ESTRADA"}</small></div>

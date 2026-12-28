@@ -244,10 +244,10 @@ const IDENTIFICACAO = {
     // Referências reais: RQ-11 Raven, RQ-2 Pioneer, MQ-1 Predator, RQ-4 Global Hawk, X-47B, IAI Harpy, ADM-141 TALD, MQ-8 Fire Scout.
     { nome: "Mini Tático (portátil)", custo: 40000, complexidade: 1, pesoBase: 2.5, cargaMax: 4, hpRef: 4, velTeto: 110, autonomia: 1.5, teto: 4500, escala: 0.01 },
     { nome: "Reconhecimento Tático", custo: 800000, complexidade: 2, pesoBase: 150, cargaMax: 45, hpRef: 100, velTeto: 200, autonomia: 6, teto: 4600, escala: 0.10 },
-    { nome: "MALE (média altitude / longa permanência)", custo: 4500000, complexidade: 4, pesoBase: 500, cargaMax: 250, hpRef: 700, velTeto: 300, autonomia: 30, teto: 7600, escala: 0.35 },
+    { nome: "MALE (média altitude / longa permanência)", custo: 12000000, complexidade: 4, pesoBase: 500, cargaMax: 250, hpRef: 700, velTeto: 300, autonomia: 30, teto: 7600, escala: 0.35 },
     { nome: "HALE (grande altitude / longa permanência)", custo: 15000000, complexidade: 6, pesoBase: 3500, cargaMax: 900, hpRef: 6000, velTeto: 650, autonomia: 32, teto: 18000, escala: 1.0 },
     { nome: "Combate (UCAV)", custo: 35000000, complexidade: 7, pesoBase: 5500, cargaMax: 2000, hpRef: 8000, velTeto: 1000, autonomia: 6, teto: 12000, escala: 1.0 },
-    { nome: "Munição Vagante (suicida)", custo: 80000, complexidade: 2, pesoBase: 20, cargaMax: 20, hpRef: 20, velTeto: 190, autonomia: 2, teto: 3000, escala: 0.02 },
+    { nome: "Munição Vagante (suicida)", custo: 20000, complexidade: 2, pesoBase: 120, cargaMax: 60, hpRef: 35, velTeto: 190, autonomia: 10, teto: 3000, escala: 0.02 },
     { nome: "Isca / Alvo Aéreo", custo: 120000, complexidade: 2, pesoBase: 120, cargaMax: 25, hpRef: 800, velTeto: 900, autonomia: 1, teto: 9000, escala: 0.10 },
     { nome: "VTOL Naval / Utilitário", custo: 3000000, complexidade: 5, pesoBase: 600, cargaMax: 270, hpRef: 420, velTeto: 230, autonomia: 8, teto: 6000, escala: 0.30 },
   ]},
@@ -351,7 +351,7 @@ const STEALTH = {
 
 const ARMAMENTO = {
   microMunicao: { label: "Micro-munição Guiada (unid.)", type: "quantidade", custoUnitario: 8000, pesoUnitario: 3, complexidadeUnitaria: 0.3, ref: "Munição vagante portátil (tipo Switchblade) ≈ 2,5–3 kg" },
-  ogiva: { label: "Ogiva Explosiva Integrada (unid.)", type: "quantidade", custoUnitario: 6000, pesoUnitario: 5, complexidadeUnitaria: 0.3, ref: "Ogiva de munição vagante: cerca de 5 kg cada" },
+  ogiva: { label: "Ogiva Explosiva Integrada (unid.)", type: "quantidade", custoUnitario: 3500, pesoUnitario: 5, complexidadeUnitaria: 0.3, ref: "Ogiva de munição vagante: cerca de 5 kg cada" },
   foguetes: { label: "Foguete Guiado 70 mm (unid.)", type: "quantidade", custoUnitario: 20000, pesoUnitario: 15, complexidadeUnitaria: 0.5, ref: "APKWS (Hydra 70 guiado) ≈ 15 kg" },
   foguetesMira: { label: "Guiagem dos Foguetes", type: "select", options: ["LASER SEMIATIVO","GPS / INERCIAL","ELETRO-ÓPTICA"] },
   antitanque: { label: "Míssil Antitanque (unid.)", type: "quantidade", custoUnitario: 60000, pesoUnitario: 45, complexidadeUnitaria: 0.8, miraKey: "antitanqueMira",
